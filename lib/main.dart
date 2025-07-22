@@ -29,19 +29,30 @@ class HomeActivity extends StatelessWidget{
     );
   }
 
+  MyALertDialog(message, context) {
+      return showDialog(
+          context: context,
+          builder: (context) {
+            return Expanded(
+                child: AlertDialog(
+                  title: Text('Alert !'),
+                  content: Text(message),
+                    actions: [
+                      TextButton(onPressed: (){
+                        MySnackBar("Yes", context);
+                        Navigator.of(context).pop();
+                        }, child: Text("Yes")),
+                      TextButton(onPressed: (){Navigator.of(context).pop();}, child: Text("No")),
+                    ],
+                ),
+            );
+        }
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
-    // Custom Style
-    ButtonStyle buttonStyle = ElevatedButton.styleFrom(
-      padding: EdgeInsets.all(20),
-      backgroundColor: Colors.deepPurple,
-      foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(40))
-      )
-    );
-
 
     // TODO: implement build
     return Scaffold(
@@ -107,13 +118,8 @@ class HomeActivity extends StatelessWidget{
           ],
         ),
       ),
-      body: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          TextButton(onPressed: (){MySnackBar("Text Button", context);}, child: Text('Text Button'), style: buttonStyle,),
-          ElevatedButton(onPressed: (){MySnackBar("Elevated Button", context);}, child: Text('Elevated Button'), style: buttonStyle,),
-          OutlinedButton(onPressed: (){MySnackBar("Outline Button", context);}, child: Text('Outline Button'), style: buttonStyle,),
-        ],
+      body: Center(
+        child: ElevatedButton(onPressed: (){MyALertDialog("Do you want to delete?", context);}, child: Text('Click Me')),
       ),
     );
   }
