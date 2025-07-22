@@ -14,23 +14,35 @@ class MyApp extends StatelessWidget{
         theme: ThemeData(primaryColor: Colors.amber),
         darkTheme: ThemeData(primaryColor: Colors.red),
         color: Colors.blue,
-        home:const HomeActivity()
+        home: HomeActivity()
 
     );
   }
 }
 
 class HomeActivity extends StatelessWidget{
-  const HomeActivity({super.key});
+   HomeActivity({super.key});
 
-  MySnackBar(message, context) {
+   MySnackBar(message, context) {
     return ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message))
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
+    // Custom Style
+    ButtonStyle buttonStyle = ElevatedButton.styleFrom(
+      padding: EdgeInsets.all(20),
+      backgroundColor: Colors.deepPurple,
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(40))
+      )
+    );
+
+
     // TODO: implement build
     return Scaffold(
       appBar: AppBar(
@@ -98,9 +110,9 @@ class HomeActivity extends StatelessWidget{
       body: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
-          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
-          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
+          TextButton(onPressed: (){MySnackBar("Text Button", context);}, child: Text('Text Button'), style: buttonStyle,),
+          ElevatedButton(onPressed: (){MySnackBar("Elevated Button", context);}, child: Text('Elevated Button'), style: buttonStyle,),
+          OutlinedButton(onPressed: (){MySnackBar("Outline Button", context);}, child: Text('Outline Button'), style: buttonStyle,),
         ],
       ),
     );
