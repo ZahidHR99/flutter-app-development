@@ -50,9 +50,13 @@ class HomeActivity extends StatelessWidget{
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
+     ButtonStyle buttonStyle = ElevatedButton.styleFrom(
+       minimumSize: Size(double.infinity, 50),
+       backgroundColor: Colors.blue,
+       foregroundColor: Colors.white,
+     );
 
     // TODO: implement build
     return Scaffold(
@@ -118,8 +122,15 @@ class HomeActivity extends StatelessWidget{
           ],
         ),
       ),
-      body: Center(
-        child: ElevatedButton(onPressed: (){MyALertDialog("Do you want to delete?", context);}, child: Text('Click Me')),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Padding(padding: EdgeInsets.all(10), child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), labelText: 'First Name')),),
+          Padding(padding: EdgeInsets.all(10), child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), labelText: 'Last Name')),),
+          Padding(padding: EdgeInsets.all(10), child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), labelText: 'Email Address')),),
+          Padding(padding: EdgeInsets.all(10), child: TextField(decoration: InputDecoration(border: OutlineInputBorder(), labelText: 'Password')),),
+          Padding(padding: EdgeInsets.all(10), child: ElevatedButton(onPressed: (){}, child: Text("Submit"), style: buttonStyle,),)
+        ],
       ),
     );
   }
