@@ -95,16 +95,13 @@ class HomeActivity extends StatelessWidget{
           ],
         ),
       ),
-      body: Container(
-        height: 250,
-        width: 250,
-        alignment: Alignment.topCenter,
-        margin: EdgeInsets.fromLTRB(40, 50, 60, 70),
-        decoration: BoxDecoration(
-          color: Colors.blue,
-          border: Border.all(color: Colors.red, width: 2),
-        ),
-        child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),
+      body: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
+          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
+          Container(height: 100, width: 100, child: Image.network("https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png"),),
+        ],
       ),
     );
   }
