@@ -9,51 +9,62 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Pass Data Example',
       home: HomePage(),
     );
   }
 }
 
 class HomePage extends StatelessWidget {
-  final String message = "Hello from Home Page!";
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Home Page")),
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            // 👇 Passing data when navigating
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => DetailPage(data: message),
-              ),
-            );
-          },
-          child: Text("Go to Detail Page"),
-        ),
-      ),
-    );
-  }
-}
-
-class DetailPage extends StatelessWidget {
-  final String data; // 👈 Receive data
-
-  // 👇 Constructor to accept data
-  DetailPage({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Detail Page")),
-      body: Center(
-        child: Text(
-          "Received: $data",
-          style: TextStyle(fontSize: 22),
+      appBar: AppBar(title: Text("Card Example")),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Card(
+          elevation: 6, // 👈 shadow depth
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16), // 👈 rounded corners
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: Colors.blue,
+                    child: Icon(Icons.person, color: Colors.white),
+                  ),
+                  title: Text("Zahid HR",
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
+                  subtitle: Text("Software Engineer"),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  "Flutter card with shadow, rounded edges, and content layout. You can customize as you like.",
+                  style: TextStyle(fontSize: 14, color: Colors.black87),
+                ),
+                SizedBox(height: 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () {},
+                      child: Text("CANCEL"),
+                    ),
+                    SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () {},
+                      child: Text("OK"),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
         ),
       ),
     );
