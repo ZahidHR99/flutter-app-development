@@ -9,49 +9,52 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Pass Data Example',
       home: HomePage(),
     );
   }
 }
 
 class HomePage extends StatelessWidget {
+  final String message = "Hello from Home Page!";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Home Page"),
-      ),
+      appBar: AppBar(title: Text("Home Page")),
       body: Center(
         child: ElevatedButton(
           onPressed: () {
-            // Navigate to NextPage
+            // 👇 Passing data when navigating
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => NextPage()),
+              MaterialPageRoute(
+                builder: (context) => DetailPage(data: message),
+              ),
             );
           },
-          child: Text("Go to Next Page"),
+          child: Text("Go to Detail Page"),
         ),
       ),
     );
   }
 }
 
-class NextPage extends StatelessWidget {
+class DetailPage extends StatelessWidget {
+  final String data; // 👈 Receive data
+
+  // 👇 Constructor to accept data
+  DetailPage({required this.data});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Next Page"),
-      ),
+      appBar: AppBar(title: Text("Detail Page")),
       body: Center(
         child: Text(
-          "Welcome to Next Page!",
-          style: TextStyle(fontSize: 20),
-
+          "Received: $data",
+          style: TextStyle(fontSize: 22),
         ),
-
       ),
     );
   }
