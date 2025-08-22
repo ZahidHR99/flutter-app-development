@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:math_expressions/math_expressions.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Calculator App',
+      title: 'Flutter Calculator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
       home: const CalculatorPage(),
@@ -26,91 +27,150 @@ class CalculatorPage extends StatefulWidget {
 }
 
 class _CalculatorPageState extends State<CalculatorPage> {
-  final TextEditingController num1Controller = TextEditingController();
-  final TextEditingController num2Controller = TextEditingController();
+  String input = "";
+  String result = "0";
 
-  String result = "";
-
-  void _calculate(String operation) {
-    final double n1 = double.tryParse(num1Controller.text) ?? 0;
-    final double n2 = double.tryParse(num2Controller.text) ?? 0;
-    double res = 0;
-
-    switch (operation) {
-      case '+':
-        res = n1 + n2;
-        break;
-      case '-':
-        res = n1 - n2;
-        break;
-      case '×':
-        res = n1 * n2;
-        break;
-      case '÷':
-        res = n2 != 0 ? n1 / n2 : double.nan;
-        break;
-    }
-
+  void _onButtonClick(String value) {
     setState(() {
-      result = res.isNaN ? "Cannot divide by 0" : res.toStringAsFixed(2);
+      if (value == "C") {
+        input = "";
+        result = "0";
+      } else if (value == "=") {
+        _evaluate();
+      } else {
+        input += value;
+      }
     });
+  }
+
+  void _evaluate() {
+    try {
+      String finalInput = input.replaceAll("×", "*").replaceAll("÷", "/");
+      Parser p = Parser();
+      Expression exp = p.parse(finalInput);
+      ContextModel cm = ContextModel();
+      double eval = exp.evaluate(EvaluationType.REAL, cm);
+      setState(() {
+        result = eval.toString();
+      });
+    } catch (e) {
+      setState(() {
+        result = "Error";
+      });
+    }
+  }
+
+  Widget _buildButton(String text, {Color? color, int flex = 1}) {
+    return Expanded(
+      flex: flex,
+      child: Padding(
+        padding: const EdgeInsets.all(6.0),
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color ?? Colors.blue[50],
+            padding: const EdgeInsets.all(20),
+          ),
+          onPressed: () => _onButtonClick(text),
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // prevent keyboard pushing layout
       appBar: AppBar(title: const Text("Flutter Calculator")),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
+      body: SafeArea(
         child: Column(
           children: [
-            TextField(
-              controller: num1Controller,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "Number 1",
-                border: OutlineInputBorder(),
+            /// Display
+            Expanded(
+              flex: 2,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                alignment: Alignment.bottomRight,
+                color: Colors.black,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      input,
+                      style: const TextStyle(fontSize: 28, color: Colors.white70),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      result,
+                      style: const TextStyle(
+                          fontSize: 40,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: num2Controller,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "Number 2",
-                border: OutlineInputBorder(),
+
+            /// Keypad
+            Expanded(
+              flex: 5,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton("7"),
+                        _buildButton("8"),
+                        _buildButton("9"),
+                        _buildButton("÷", color: Colors.orange),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton("4"),
+                        _buildButton("5"),
+                        _buildButton("6"),
+                        _buildButton("×", color: Colors.orange),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton("1"),
+                        _buildButton("2"),
+                        _buildButton("3"),
+                        _buildButton("-", color: Colors.orange),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton("0", flex: 2), // make 0 double width
+                        _buildButton("%", color: Colors.orange),
+                        _buildButton("+", color: Colors.orange),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        _buildButton("C", color: Colors.red),
+                        _buildButton("=", color: Colors.green, flex: 3),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: 20),
-
-            /// Operation buttons
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                ElevatedButton(
-                  onPressed: () => _calculate('+'),
-                  child: const Text("+ Add"),
-                ),
-                ElevatedButton(
-                  onPressed: () => _calculate('-'),
-                  child: const Text("- Subtract"),
-                ),
-                ElevatedButton(
-                  onPressed: () => _calculate('×'),
-                  child: const Text("× Multiply"),
-                ),
-                ElevatedButton(
-                  onPressed: () => _calculate('÷'),
-                  child: const Text("÷ Divide"),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 30),
-            Text(
-              "Result: $result",
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ],
         ),
