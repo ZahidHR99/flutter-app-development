@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'style.dart'; // import helper file
 
 void main() {
   runApp(const MyApp());
@@ -10,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // optional
+      debugShowCheckedModeBanner: false,
       home: const HomeScreen(),
     );
   }
@@ -21,13 +22,16 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var width = MediaQuery.of(context).size.width;
-    var height = MediaQuery.of(context).size.height;
-    var orientation = MediaQuery.of(context).orientation;
+    var width = AppStyle.screenWidth(context);
+    var height = AppStyle.screenHeight(context);
+    var orientation = AppStyle.screenOrientation(context);
+    var bgColor = AppStyle.deviceColor(context);
 
     return Scaffold(
+      backgroundColor: bgColor, // ✅ color changes based on device
       appBar: AppBar(
         title: const Text("Home"),
+        backgroundColor: bgColor,
       ),
       body: Center(
         child: Column(
@@ -36,6 +40,7 @@ class HomeScreen extends StatelessWidget {
             Text('Screen Width = $width'),
             Text('Screen Height = $height'),
             Text('Screen Orientation = $orientation'),
+            Text('Device Type = ${AppStyle.isMobile(context) ? "Mobile" : "Desktop"}'),
           ],
         ),
       ),
