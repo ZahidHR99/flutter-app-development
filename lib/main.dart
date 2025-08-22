@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Simple Calculator',
+      title: 'Calculator App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
       home: const CalculatorPage(),
@@ -31,22 +31,38 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   String result = "";
 
-  void _calculateSum() {
-    final n1 = int.tryParse(num1Controller.text) ?? 0;
-    final n2 = int.tryParse(num2Controller.text) ?? 0;
+  void _calculate(String operation) {
+    final double n1 = double.tryParse(num1Controller.text) ?? 0;
+    final double n2 = double.tryParse(num2Controller.text) ?? 0;
+    double res = 0;
+
+    switch (operation) {
+      case '+':
+        res = n1 + n2;
+        break;
+      case '-':
+        res = n1 - n2;
+        break;
+      case '×':
+        res = n1 * n2;
+        break;
+      case '÷':
+        res = n2 != 0 ? n1 / n2 : double.nan;
+        break;
+    }
+
     setState(() {
-      result = (n1 + n2).toString();
+      result = res.isNaN ? "Cannot divide by 0" : res.toStringAsFixed(2);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Add Two Numbers")),
+      appBar: AppBar(title: const Text("Flutter Calculator")),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             TextField(
               controller: num1Controller,
@@ -66,14 +82,35 @@ class _CalculatorPageState extends State<CalculatorPage> {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _calculateSum,
-              child: const Text("Add"),
+
+            /// Operation buttons
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                ElevatedButton(
+                  onPressed: () => _calculate('+'),
+                  child: const Text("+ Add"),
+                ),
+                ElevatedButton(
+                  onPressed: () => _calculate('-'),
+                  child: const Text("- Subtract"),
+                ),
+                ElevatedButton(
+                  onPressed: () => _calculate('×'),
+                  child: const Text("× Multiply"),
+                ),
+                ElevatedButton(
+                  onPressed: () => _calculate('÷'),
+                  child: const Text("÷ Divide"),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
+
+            const SizedBox(height: 30),
             Text(
               "Result: $result",
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ],
         ),
