@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:responsive_grid/responsive_grid.dart';
+import 'package:flutter_bootstrap/flutter_bootstrap.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -9,9 +11,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Responsive Grid Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
+      title: "Flutter Bootstrap Demo",
       home: const MainPage(),
     );
   }
@@ -22,49 +23,54 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = List.generate(12, (i) => i + 1);
+    // Init bootstrap context
+    bootstrapGridParameters(gutterSize: 16);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Main Page"),
+        title: const Text("Flutter Bootstrap Layout"),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: ResponsiveGridRow(
-          children: [
-            // Full-width header
-            ResponsiveGridCol(
-              xs: 12,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Container(
-                  height: 100,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: Colors.blue[100],
-                  ),
-                  child: Text(
-                    "Welcome to Main Page 👋",
-                    style: Theme.of(context).textTheme.headlineSmall,
+        child: BootstrapContainer(
+          fluid: true, // full-width container
+          children: <Widget>[
+            /// Row 1: Full-width header
+            BootstrapRow(
+              children: [
+                BootstrapCol(
+                  sizes: 'col-12',
+                  child: Container(
+                    height: 120,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: Colors.blue[100],
+                    ),
+                    child: const Text(
+                      "Welcome 👋 Main Page with flutter_bootstrap",
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
 
-            // Grid cards
-            ...items.map(
-                  (n) => ResponsiveGridCol(
-                xs: 12,  // 1 column on mobile
-                sm: 6,   // 2 columns on small screens
-                md: 4,   // 3 columns on medium screens
-                lg: 3,   // 4 columns on large screens
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: _CardItem(index: n),
-                ),
-              ),
+            const SizedBox(height: 20),
+
+            /// Row 2: Responsive grid of cards
+            BootstrapRow(
+              children: List.generate(12, (i) {
+                return BootstrapCol(
+                  sizes: 'col-12 col-sm-6 col-md-4 col-lg-3', // Responsive breakpoints
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: _CardItem(index: i + 1),
+                  ),
+                );
+              }),
             ),
           ],
         ),
@@ -81,18 +87,17 @@ class _CardItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       elevation: 2,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         height: 120,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           color: Colors.white,
         ),
-        child: Center(
-          child: Text(
-            "Card $index",
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+        child: Text(
+          "Card $index",
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
       ),
     );
